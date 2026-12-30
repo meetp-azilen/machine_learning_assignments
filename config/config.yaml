@@ -1,0 +1,41 @@
+# Months to process (YYYY-MM). Gold is always rebuilt from every month listed here.
+months: ["2024-01", "2024-02", "2024-03"]
+
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  warehouse: data/gold/warehouse.duckdb
+  logs: logs
+  reports: reports
+
+sources:
+  taxi_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{month}.parquet
+  zone_url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
+  zone_shapes_url: https://data.cityofnewyork.us/resource/8meu-9t5y.geojson?$limit=1000
+  weather_url: https://archive-api.open-meteo.com/v1/archive
+  latitude: 40.7128
+  longitude: -74.0060
+
+http:
+  timeout_seconds: 60
+  attempts: 5
+
+# Suspicious trips are flagged at these limits, never removed.
+thresholds:
+  max_duration_min: 360
+  max_distance_mi: 100
+  max_speed_mph: 100
+  extreme_fare: 500
+  max_passengers: 6
+
+# Precipitation bands for one hour. Snow takes priority over rain.
+weather:
+  moderate_precip_mm: 1.0
+  heavy_precip_mm: 2.5
+  temperature_bands_c: [-5, 0, 5, 10, 15]
+
+# Rush hours apply on weekdays only.
+peak_hours: [7, 8, 9, 16, 17, 18, 19]
+
+# Kept in the data, left out of weather comparisons.
+holidays: ["2024-01-01", "2024-01-15", "2024-02-19"]

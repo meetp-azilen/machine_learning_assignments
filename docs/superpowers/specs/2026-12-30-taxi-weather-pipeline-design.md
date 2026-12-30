@@ -1,5 +1,7 @@
 # NYC Taxi & Weather Pipeline: Design
 
+> **Changed on 2026-12-30.** The pipeline was built with Polars, Pandera and DuckDB SQL instead of dbt, to follow the later project brief. The cleaning rules, refund logic, weather rules and safe publishing below still apply. For folders, table names and commands, use the README. Other differences: `dim_weather` is keyed on the UTC hour, so no hours are averaged; weather is matched on month as well as weekday and hour; refunds are matched across months.
+
 ## Intent
 Take-home data engineering assessment (see the PDF in the repo root). An urban mobility team wants to know how weather affects taxi demand, duration and revenue. Reviewers judge schema design, handling of messy data, idempotency, data quality and trade-off reasoning.
 
@@ -22,6 +24,8 @@ Pin dbt-core 1.12.0, dbt-duckdb 1.12.0, duckdb 2.0.1 (verified on Python 3.13). 
 - 9,554,778 trips; identical columns and types in all three months; 265 zones; no nulls in weather.
 - TLC has no trip ID. Timestamps are New York local: no pickups between 02:00 and 03:00 on 2024-03-10.
 - Weather is fetched in UTC, with one extra day per month to cover the last local evening, then converted.
+- Open-Meteo precipitation and snowfall are totals for the preceding hour; temperature is an instant reading. Each hour takes precipitation and snowfall from the next reading, and temperature from its own. Without the shift, 150 of 2,183 hours get the wrong condition.
+- Duration is calculated after converting both times from `America/New_York`. Subtracting local times makes 1,137 kept trips across the March clock change an hour too long. In November, times in the repeated 1 am hour are ambiguous, so durations there can be an hour out.
 
 ## Cleaning rules
 Remove exact duplicates (1 row), then reject on the first matching rule:
@@ -37,21 +41,24 @@ Remove exact duplicates (1 row), then reject on the first matching rule:
 
 Kept: 9,436,036. Total removed: 118,742.
 
-**Refunds:** 101,619 kept trips have a matching negative row (same vendor, pickup and dropoff time, pickup and dropoff zone). Net revenue = original total + refund total. The trip still counts for demand and duration. 14,276 negative rows have no match and are only rejected.
+**Refunds:** 101,619 kept trips have a matching negative row (same vendor, pickup and dropoff time, pickup and dropoff zone). Net revenue = original total + refund total. The trip still counts for demand and duration. 14,276 negative rows have no match and are only rejected; they are worth about $346,000, or 0.13% of revenue.
 
 **Flagged and kept:**
 | Flag | Condition | Effect |
 |---|---|---|
 | `is_refunded` | matching negative row | excluded from average fare |
 | `is_negative_fare` | fare < 0, total >= 0 (21,011 kept trips) | excluded from average fare |
+| `is_zero_fare` | fare = 0 (2,438 kept trips) | excluded from average fare |
 | `is_duration_outlier` | over 6 hours, or over 100 mph | excluded from average duration |
 | `is_distance_outlier` | over 100 miles, or over 100 mph | excluded from average distance |
 | `is_zero_distance` | distance = 0 | excluded from average distance |
 | `is_missing_passenger_info` | passenger count is NULL | left NULL, never imputed |
 
+Fares over $500 (111 kept trips) are not flagged and count in average fare: 64 ran at least 50 miles and may be genuine. One can dominate an hourly borough average, so read `avg_fare` with `trip_count`. Revenue includes every kept trip.
+
 **Imputed:** a NULL pickup or dropoff zone becomes 264 (Unknown). None occur in Jan-Mar 2024, but the brief names this case.
 
-Missing passenger info rises from 4.7% (Jan) to 11.9% (Mar); dropping it would fake a fall in demand. In March it is also more common on wet days (15.9% against 11.0%), so dropping it would bias the weather results. Revenue uses `total_amount`, because the individual charges often do not add up to it.
+Missing passenger info rises from 4.7% (Jan) to 11.9% (Mar); dropping it would fake a fall in demand. In March it is also more common on wet days (15.9%, against 12.7% on dry days of the same weekdays), so dropping it would bias the weather results. Revenue uses `total_amount`, because the individual charges often do not add up to it.
 
 ## Data model
 - **Bronze:** source files in `data/raw/`, one per month, written atomically; existing files are skipped.
@@ -70,4 +77,4 @@ Missing passenger info rises from 4.7% (Jan) to 11.9% (Mar); dropping it would f
 Tables are fully rebuilt from the monthly raw files on each run, so re-runs cannot duplicate rows. Each run builds a separate database file and replaces the live one only after every check passes, so a failed run leaves the last good data untouched. This is the first thing to change at 10 billion rows (incremental by partition).
 
 ## EDA
-EDA comes first: `notebooks/01_raw_data_eda.ipynb` reads the raw files and gives the evidence for each cleaning rule, plus demand patterns. After the pipeline is built, `notebooks/02_weather_impact.ipynb` uses the clean tables to compare weather within the same weekday and hour. Raw averages mislead: heavy rain covers only 47 hours.
+EDA comes first: `notebooks/01_raw_data_eda.ipynb` reads the raw files and gives the evidence for each cleaning rule, plus demand patterns. After the pipeline is built, `notebooks/02_weather_impact.ipynb` uses the clean tables to compare weather within the same weekday and hour, leaving out the three public holidays. Raw averages mislead: wet March days had 14% more trips than dry ones, but only 4% more than dry days on the same weekdays. Heavy rain covers only 47 hours.

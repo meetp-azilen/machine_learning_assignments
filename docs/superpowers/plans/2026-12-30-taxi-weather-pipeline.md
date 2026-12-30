@@ -1,5 +1,7 @@
 # NYC Taxi & Weather Pipeline Implementation Plan
 
+> **Changed on 2026-12-30.** The pipeline was built with Polars, Pandera and DuckDB SQL instead of dbt, to follow the later project brief. The cleaning rules, refund logic, weather rules and safe publishing below still apply. For folders, table names and commands, use the README. Other differences: `dim_weather` is keyed on the UTC hour, so no hours are averaged; weather is matched on month as well as weekday and hour; refunds are matched across months.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** One command that downloads Jan-Mar 2024 taxi and weather data and builds tested analytics tables, plus EDA notebooks and a README.
@@ -97,9 +99,9 @@
 - Produces `rejected_trips`: `stg_trips` rows with a reject reason
 - Produces the pytest fixture `built_db`: path to a database built from the fixture files
 
-**Decisions:** all models are tables. Deduplicate on all source columns before renaming. `source_month` comes from the file name. Money is `decimal(10,2)`. Reject rules and their order are in the spec. Average weather readings that share a local hour. Weather glob: `weather_????-??.json`.
+**Decisions:** all models are tables. Deduplicate on all source columns before renaming. `source_month` comes from the file name. Money is `decimal(10,2)`. Reject rules and their order are in the spec. `duration_min` is the difference after converting both times from `America/New_York`. Take each hour's precipitation and snowfall from the next UTC reading, because they cover the preceding hour; temperature is not shifted. Then average weather readings that share a local hour. Weather glob: `weather_????-??.json`.
 
-**Fixture data:** three zones (1 Newark, 264, 265) plus zones 100 and 200 in different boroughs. Weather is dry except 3.0 mm at 2024-03-10 07:00 UTC. Trips use distinct pickup times unless stated:
+**Fixture data:** three zones (1 Newark, 264, 265) plus zones 100 and 200 in different boroughs. Weather is dry except 3.0 mm in the 2024-03-10 08:00 UTC reading, which covers 03:00 to 04:00 local time. Trips use distinct pickup times unless stated:
 
 | Row | Content |
 |---|---|
@@ -111,17 +113,18 @@
 | J | NULL zones and NULL passenger count |
 | K | Fare -1, total 3 |
 | L, M | 7 hours; 150 miles in 5 hours |
-| N, O | Zero distance; 10 miles in 5 minutes |
+| N, O | Zero distance and zero fare, from 2024-03-10 01:50 to 03:05; 10 miles in 5 minutes |
 | P | In the 2024-11 file, pickup 2024-11-03 01:30 |
 
 - [ ] **Step 1:** Write the fixture and failing tests:
   - `test_row_accounting`: 17 raw, 1 duplicate, 6 rejected, 10 kept.
   - `test_reject_reasons`: `negative_total` 3, the other three reasons 1 each.
   - `test_null_zone_becomes_unknown`: J has both zones 264 and no reject reason.
-  - `test_weather_is_local_time`: 2024-03-10 03:00 has 3.0 mm; 02:00 does not exist.
+  - `test_weather_is_local_time`: 2024-03-10 03:00 has 3.0 mm, 04:00 has none, and 02:00 does not exist.
+  - `test_duration_across_clock_change`: N lasts 15 minutes.
 - [ ] **Step 2:** Run `.venv/bin/pytest tests/test_models.py -v`. Expected: FAIL.
 - [ ] **Step 3:** Implement the models. Add `unique` and `not_null` on `stg_weather.local_hour`, and `accepted_values` on `rejected_trips.reject_reason`.
-- [ ] **Step 4:** Run again. Expected: 4 passed.
+- [ ] **Step 4:** Run again. Expected: 5 passed.
 - [ ] **Step 5:** Commit `feat: add silver cleaning models`.
 
 ### Task 4: Gold models and data checks
@@ -132,7 +135,7 @@
 - Consumes: Task 3 models.
 - `dim_zone`: `zone_id, borough, zone_name, service_zone`
 - `dim_hour`: `hour_start, date_day, hour_of_day, day_of_week, is_weekend, temperature_c, precipitation_mm, snowfall_cm, weather_condition`
-- `fct_trips`: kept-trip columns plus `pickup_hour, refund_amount, net_revenue` and the six flags named in the spec
+- `fct_trips`: kept-trip columns plus `pickup_hour, refund_amount, net_revenue` and the seven flags named in the spec
 - `trips_enriched` (view): `fct_trips` plus `pickup_borough, pickup_zone, dropoff_borough, dropoff_zone` and the weather columns
 - `mart_hourly_demand`: `pickup_borough, pickup_hour, weather_condition, temperature_c, trip_count, avg_fare, avg_duration_min, avg_distance_mi, total_revenue`
 
@@ -143,7 +146,7 @@
 
 - [ ] **Step 1:** Add failing tests:
   - `test_refunds_net_against_original`: D nets 0, E nets 5; both have `is_refunded`.
-  - `test_flags`: K negative fare; L duration only; M distance only; N zero distance; O both outlier flags; J missing passenger info.
+  - `test_flags`: K negative fare; L duration only; M distance only; N zero distance and zero fare; O both outlier flags; J missing passenger info.
   - `test_trip_gets_correct_weather`: A is `heavy_rain`.
   - `test_repeated_november_hour`: `dim_hour` has 1,463 rows, all unique; P appears once in `trips_enriched`.
   - `test_mart_matches_fact`: the mart's trip count and revenue equal those of `fct_trips`; its row count is boroughs x hours.
@@ -153,7 +156,7 @@
   - `relationships`: both trip zones to `dim_zone`; `pickup_hour` to `dim_hour`.
   - `assert_trip_rules`: returns trips with distance < 0, dropoff <= pickup, total < 0, or pickup outside `source_month`.
   - `assert_rows_reconcile`: returns a row unless raw = kept + rejected + duplicates, with duplicates counted independently from the raw files.
-- [ ] **Step 4:** Run the file. Expected: 9 passed.
+- [ ] **Step 4:** Run the file. Expected: 10 passed.
 - [ ] **Step 5:** Commit `feat: add star schema, hourly mart and data checks`.
 
 ### Task 5: One-command run, safe swap and run log
@@ -176,8 +179,8 @@
   - `test_failed_check_keeps_previous_database`: after a good run, add a trip with zone 999; the next run returns 1, the live file's bytes are unchanged, and the last log line has `status` `failed`.
   - `test_run_log_counts`: 17 ingested, 1 duplicate, 10 kept, 6 rejected in total.
 - [ ] **Step 2:** Run `.venv/bin/pytest tests/test_run.py -v`. Expected: FAIL.
-- [ ] **Step 3:** Implement `run`, the CLI and `make run` / `make test`. Run all tests. Expected: 17 passed.
-- [ ] **Step 4:** Run `make run` on the real data. Expected: exit 0; 9,554,778 ingested; 1 duplicate; 118,741 rejected; 9,436,036 kept; 101,619 refunded; 21,011 negative fare; 2,183 rows in `dim_hour`; 17,464 in the mart. Investigate any difference; do not adjust the expected number to match.
+- [ ] **Step 3:** Implement `run`, the CLI and `make run` / `make test`. Run all tests. Expected: 18 passed.
+- [ ] **Step 4:** Run `make run` on the real data. Expected: exit 0; 9,554,778 ingested; 1 duplicate; 118,741 rejected; 9,436,036 kept; 101,619 refunded; 21,011 negative fare; 2,438 zero fare; 2,183 rows in `dim_hour`; 17,464 in the mart. Investigate any difference; do not adjust the expected number to match.
 - [ ] **Step 5:** Commit `feat: add single-command run with safe swap and run log`.
 
 ### Task 6: Weather impact analysis
@@ -186,7 +189,7 @@
 
 **Interfaces:** consumes the live database, opened read-only.
 
-- [ ] **Step 1:** For each weekday and hour that has both, divide the condition's average by the dry average, then weight by the condition's number of hours. Report demand, duration and revenue, each with its number of hours, beside the raw averages. Break demand down by borough, and check that results hold within each month, because demand rises from January to March.
+- [ ] **Step 1:** Leave out January 1, January 15 and February 19, 2024 (public holidays). For each weekday and hour that has both, divide the condition's average by the dry average, then weight by the condition's number of hours. Report demand, duration and revenue, each with its number of hours, beside the raw averages. Break demand down by borough, and check that results hold within each month, because demand rises from January to March.
 - [ ] **Step 2:** Write a short summary using only numbers shown in the notebook. State that three winter months show association, not cause.
 - [ ] **Step 3:** Run `make eda`. Expected: exit 0, no error cells. Inspect every chart. Commit `feat: add weather impact analysis`.
 
