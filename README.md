@@ -4,13 +4,13 @@ A local pipeline that combines NYC yellow taxi trips with hourly weather for Jan
 
 ## Status
 
-**In progress.** The source data has been profiled and the design is complete. The pipeline code is not built yet.
+**In progress.** The raw data analysis and design are complete. The pipeline code is not built yet.
 
 | Stage | Status |
 |---|---|
 | Source profiling and design | Done |
-| 1. Raw data EDA notebook | Next |
-| 2. Ingest with retries | Planned |
+| 1. [Raw data EDA notebook](notebooks/01_raw_data_eda.ipynb) | Done |
+| 2. Ingest with retries | Next |
 | 3. Silver: cleaned trips and weather | Planned |
 | 4. Gold: star schema, hourly summary, data checks | Planned |
 | 5. Single-command run and run log | Planned |
@@ -39,14 +39,14 @@ flowchart LR
 
 ## Setup and execution
 
-These commands arrive with stages 1-5 and **do not work yet**:
+Requires Python 3.13 and `make`.
 
-| Command | Purpose |
-|---|---|
-| `make setup` | Create the environment and install pinned dependencies |
-| `make run` | Download the data, build the tables and run every check |
-| `make test` | Run the automated tests |
-| `make eda` | Run the analysis notebooks |
+| Command | Purpose | Status |
+|---|---|---|
+| `make setup` | Create the environment and install pinned dependencies | Works |
+| `make eda` | Run the analysis notebooks | Works once the source files are in `data/raw/` |
+| `make run` | Download the data, build the tables and run every check | Planned |
+| `make test` | Run the automated tests | Planned |
 
 ## Data findings and cleaning rules
 
@@ -59,7 +59,7 @@ The three monthly files hold 9,554,778 trips. The rules below keep 9,436,036 and
 | Negative total | 115,895 | Refunds and voids, not separate trips |
 | Drop-off before pickup | 180 | Impossible |
 | Zero duration | 2,612 | No measurable trip |
-| Pickup outside the file's month | 54 | Wrong timestamp; the earliest is from 2002 |
+| Pickup outside the file's month | 54 | Keeps each month tied to one file. Most are real trips within an hour of midnight at month end; 9 of the 56 raw rows have impossible years |
 | Exact duplicate | 1 | Repeated record |
 
 **Kept, with special handling**
@@ -67,9 +67,12 @@ The three monthly files hold 9,554,778 trips. The rules below keep 9,436,036 and
 | Issue | Rows | Handling |
 |---|---|---|
 | Trip with a matching refund | 101,619 | Subtract the refund from revenue; still count the trip |
-| Negative fare, non-negative total | 21,013 | Flag; leave out of average fare |
-| Missing passenger count | 751,962 in the raw files | Leave empty; never impute |
-| Over 6 hours, 100 miles or 100 mph | Counted in stage 5 | Flag; leave out of the affected averages |
+| Negative fare, non-negative total | 21,011 | Flag; leave out of average fare |
+| Missing passenger count | 751,513 | Leave empty; never impute |
+| Over 6 hours | 5,415 | Flag; leave out of average duration |
+| Over 100 miles | 244 | Flag; leave out of average distance |
+| Over 100 mph | 3,051 | Flag; leave out of both averages |
+| Zero distance | 202,863 | Flag; leave out of average distance |
 | Missing zone | None found | Set to the "Unknown" zone |
 
 - **Missing passenger counts** rise from 4.7% of trips in January to 11.9% in March. Dropping them would create a false fall in demand.

@@ -177,7 +177,7 @@
   - `test_run_log_counts`: 17 ingested, 1 duplicate, 10 kept, 6 rejected in total.
 - [ ] **Step 2:** Run `.venv/bin/pytest tests/test_run.py -v`. Expected: FAIL.
 - [ ] **Step 3:** Implement `run`, the CLI and `make run` / `make test`. Run all tests. Expected: 17 passed.
-- [ ] **Step 4:** Run `make run` on the real data. Expected: exit 0; 9,554,778 ingested; 1 duplicate; 118,741 rejected; 9,436,036 kept; 101,619 refunded; 21,013 negative fare; 2,183 rows in `dim_hour`; 17,464 in the mart. Investigate any difference; do not adjust the expected number to match.
+- [ ] **Step 4:** Run `make run` on the real data. Expected: exit 0; 9,554,778 ingested; 1 duplicate; 118,741 rejected; 9,436,036 kept; 101,619 refunded; 21,011 negative fare; 2,183 rows in `dim_hour`; 17,464 in the mart. Investigate any difference; do not adjust the expected number to match.
 - [ ] **Step 5:** Commit `feat: add single-command run with safe swap and run log`.
 
 ### Task 6: Weather impact analysis

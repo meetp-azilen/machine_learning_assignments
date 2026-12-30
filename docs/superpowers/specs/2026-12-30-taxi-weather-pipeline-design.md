@@ -33,6 +33,8 @@ Remove exact duplicates (1 row), then reject on the first matching rule:
 | `zero_duration` | 2,612 |
 | `wrong_month` | 54 |
 
+`wrong_month` mostly removes real trips: of 56 raw rows, 47 are within an hour of a month boundary and 9 have impossible years. Accepted so that each month depends on one file only.
+
 Kept: 9,436,036. Total removed: 118,742.
 
 **Refunds:** 101,619 kept trips have a matching negative row (same vendor, pickup and dropoff time, pickup and dropoff zone). Net revenue = original total + refund total. The trip still counts for demand and duration. 14,276 negative rows have no match and are only rejected.
@@ -41,7 +43,7 @@ Kept: 9,436,036. Total removed: 118,742.
 | Flag | Condition | Effect |
 |---|---|---|
 | `is_refunded` | matching negative row | excluded from average fare |
-| `is_negative_fare` | fare < 0, total >= 0 (21,013 rows) | excluded from average fare |
+| `is_negative_fare` | fare < 0, total >= 0 (21,011 kept trips) | excluded from average fare |
 | `is_duration_outlier` | over 6 hours, or over 100 mph | excluded from average duration |
 | `is_distance_outlier` | over 100 miles, or over 100 mph | excluded from average distance |
 | `is_zero_distance` | distance = 0 | excluded from average distance |
