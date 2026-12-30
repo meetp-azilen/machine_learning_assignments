@@ -51,7 +51,7 @@ Kept: 9,436,036. Total removed: 118,742.
 
 **Imputed:** a NULL pickup or dropoff zone becomes 264 (Unknown). None occur in Jan-Mar 2024, but the brief names this case.
 
-Missing passenger info rises from 4.7% (Jan) to 11.9% (Mar); dropping it would fake a fall in demand.
+Missing passenger info rises from 4.7% (Jan) to 11.9% (Mar); dropping it would fake a fall in demand. In March it is also more common on wet days (15.9% against 11.0%), so dropping it would bias the weather results. Revenue uses `total_amount`, because the individual charges often do not add up to it.
 
 ## Data model
 - **Bronze:** source files in `data/raw/`, one per month, written atomically; existing files are skipped.

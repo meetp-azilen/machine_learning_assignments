@@ -186,7 +186,7 @@
 
 **Interfaces:** consumes the live database, opened read-only.
 
-- [ ] **Step 1:** For each weekday and hour that has both, divide the condition's average by the dry average, then weight by the condition's number of hours. Report demand, duration and revenue, each with its number of hours, beside the raw averages. Break demand down by borough.
+- [ ] **Step 1:** For each weekday and hour that has both, divide the condition's average by the dry average, then weight by the condition's number of hours. Report demand, duration and revenue, each with its number of hours, beside the raw averages. Break demand down by borough, and check that results hold within each month, because demand rises from January to March.
 - [ ] **Step 2:** Write a short summary using only numbers shown in the notebook. State that three winter months show association, not cause.
 - [ ] **Step 3:** Run `make eda`. Expected: exit 0, no error cells. Inspect every chart. Commit `feat: add weather impact analysis`.
 

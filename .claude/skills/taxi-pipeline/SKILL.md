@@ -13,7 +13,8 @@ description: Use when working in this repo on the NYC taxi and weather pipeline 
 - **Taxi times are New York local; weather is UTC.** Convert with the `America/New_York` zone, never a fixed offset: clocks change on 2024-03-10.
 - **TLC has no trip ID.** Use the key defined in the design.
 - **Refunds:** a negative row matching a trip is netted against its revenue. The trip still counts for demand and duration.
-- **Never drop or impute missing passenger counts.** Their share rises each month, so dropping them fakes a fall in demand.
+- **Never drop or impute missing passenger counts.** Their share rises each month and, in March, is higher on wet days, so dropping them biases the weather results.
+- **Use `total_amount` for revenue.** The individual charges often do not add up to it.
 - **Row accounting must balance:** raw = kept + rejected + duplicates. For Jan-Mar 2024: 9,554,778 = 9,436,036 + 118,741 + 1. If a count differs, find out why; do not edit the expected number to match.
 - `hours` is a reserved word in the pinned DuckDB version. Alias columns with `as`.
 - Keep the pinned versions. dbt 2.0 failed to install here.

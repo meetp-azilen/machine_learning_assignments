@@ -75,8 +75,9 @@ The three monthly files hold 9,554,778 trips. The rules below keep 9,436,036 and
 | Zero distance | 202,863 | Flag; leave out of average distance |
 | Missing zone | None found | Set to the "Unknown" zone |
 
-- **Missing passenger counts** rise from 4.7% of trips in January to 11.9% in March. Dropping them would create a false fall in demand.
+- **Missing passenger counts** rise from 4.7% of trips in January to 11.9% in March. They all belong to one payment type (Flex Fare) and, in March, are more common on wet days: 15.9% of trips against 11.0% on dry days. Dropping them would create a false fall in demand and hide about half of the apparent effect of rain.
 - **Time zones:** taxi times are New York local, and no pickups occur between 2 and 3 am on March 10, when the clocks changed. Weather is downloaded in UTC and converted before joining.
+- **Revenue** uses the recorded total, because the individual charges often do not add up to it.
 - **No trip ID:** TLC does not supply one, so a key is built from the vendor, times, zones, distance and total. It is unique across all kept trips.
 
 ## Tooling rationale
