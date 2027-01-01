@@ -23,6 +23,8 @@ description: Use when working in this repo on the NYC taxi and weather pipeline 
 - `hours` is a reserved word in the pinned DuckDB version. Alias columns with `as`.
 - **Re-runs must give identical tables.** Average decimals, not floating-point columns, and never sample at random: parallel sums differ in the last digits.
 - **EDA findings are computed, never typed in.** Put a weather result in the executive summary only if it holds in every robustness check.
+- **Tip analysis uses cards only, without rate code 99.** Vendor 1 records every tip under that code as $0, which makes the Bronx and Brooklyn look untipped.
+- **Judge weather and duration on the same journey** (`journey_time` in `src/eda/advanced/base.py`): the average mixes longer journeys with shorter trips. Split demand by Flex Fare, which reacts to rain very differently.
 - Keep the pinned versions.
 - `data/` and `logs/` are git-ignored. Do not commit them or the assignment PDF.
 - Do not add an orchestrator or Docker. The brief warns against over-engineering.
@@ -34,4 +36,4 @@ Update all of these together: `taxi_cleaning.py`, the catalogue in `src/quality/
 Months use `YYYY-MM`. Weather needs one extra day after month end, because the last local evening falls on the next UTC day. Recheck key uniqueness and row accounting: both are verified only for Jan-Mar 2024.
 
 ## After any change
-Run `make test` and `make run`. Update the README if a command, count or result changed, and this skill if a rule changed. Do not overwrite `notebooks/01_raw_data_eda.ipynb`; `make eda` runs only `notebooks/EDA.ipynb`.
+Run `make test` and `make run`. Update the README if a command, count or result changed, and this skill if a rule changed. Do not overwrite `notebooks/01_raw_data_eda.ipynb`; `make eda` runs only `notebooks/EDA.ipynb`; `make advanced-eda` rebuilds `src/eda/advanced/` output.

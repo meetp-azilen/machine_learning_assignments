@@ -1,0 +1,118 @@
+group,measure,matched_hours,days,difference_percent,low_percent,high_percent,clear_of_zero,comparison
+Snowy,Trips per hour,76,12,-6.9037,-16.0251,1.9147,false,Weather category against matched clear hours
+Rainy,Trips per hour,264,40,6.2934,0.8461,13.2276,true,Weather category against matched clear hours
+Heavy rain,Trips per hour,47,12,14.6525,1.3499,24.3501,true,Weather category against matched clear hours
+Snowy,Flex Fare trips,76,12,25.7096,-16.1726,80.8694,false,Weather category against matched clear hours
+Rainy,Flex Fare trips,264,40,48.9681,15.9335,92.8161,true,Weather category against matched clear hours
+Heavy rain,Flex Fare trips,47,12,137.9759,69.8255,209.7768,true,Weather category against matched clear hours
+Snowy,All other trips,76,12,-8.593,-17.19,-0.784,true,Weather category against matched clear hours
+Rainy,All other trips,264,40,3.0402,-1.4077,8.1699,false,Weather category against matched clear hours
+Heavy rain,All other trips,47,12,3.0809,-7.8993,11.1991,false,Weather category against matched clear hours
+Snowy,Average distance,76,12,-2.6434,-10.3606,6.9569,false,Weather category against matched clear hours
+Rainy,Average distance,264,40,-3.7661,-7.8248,-0.0834,true,Weather category against matched clear hours
+Heavy rain,Average distance,47,12,-11.363,-17.8529,-6.1429,true,Weather category against matched clear hours
+Snowy,Average duration,76,12,-1.582,-11.3541,7.7729,false,Weather category against matched clear hours
+Rainy,Average duration,264,40,1.6432,-0.8054,4.342,false,Weather category against matched clear hours
+Heavy rain,Average duration,47,12,-0.5282,-5.376,3.7196,false,Weather category against matched clear hours
+Snowy,Time for the same journey,76,12,2.0039,-3.9591,8.3936,false,Weather category against matched clear hours
+Rainy,Time for the same journey,264,40,4.05,1.5761,6.4363,true,Weather category against matched clear hours
+Heavy rain,Time for the same journey,47,12,5.5404,0.0369,9.6779,true,Weather category against matched clear hours
+Snowy,Average speed,76,12,-1.6438,-7.1007,5.2865,false,Weather category against matched clear hours
+Rainy,Average speed,264,40,-4.5923,-7.7235,-1.4794,true,Weather category against matched clear hours
+Heavy rain,Average speed,47,12,-10.4006,-13.8452,-5.2618,true,Weather category against matched clear hours
+Snowy,Average fare,76,12,-1.7423,-7.5225,5.4955,false,Weather category against matched clear hours
+Rainy,Average fare,264,40,-1.6997,-4.2776,0.8487,false,Weather category against matched clear hours
+Heavy rain,Average fare,47,12,-4.6872,-10.3426,-0.277,true,Weather category against matched clear hours
+Snowy,Revenue per hour,76,12,-8.3289,-20.3784,3.1343,false,Weather category against matched clear hours
+Rainy,Revenue per hour,264,40,4.583,-0.0457,10.2572,false,Weather category against matched clear hours
+Heavy rain,Revenue per hour,47,12,9.1318,-4.6691,19.892,false,Weather category against matched clear hours
+Snowy,Revenue per trip,76,12,-1.4531,-6.4473,5.0718,false,Weather category against matched clear hours
+Rainy,Revenue per trip,264,40,-1.6551,-3.7167,0.2834,false,Weather category against matched clear hours
+Heavy rain,Revenue per trip,47,12,-5.5936,-10.4159,-1.7472,true,Weather category against matched clear hours
+Snow,Trips per hour,76,12,-6.9037,-16.0251,1.9147,false,"Any rain, any snow"
+Rain,Trips per hour,311,40,7.8818,2.6129,13.8921,true,"Any rain, any snow"
+Snow,Flex Fare trips,76,12,25.7096,-16.1726,80.8694,false,"Any rain, any snow"
+Rain,Flex Fare trips,311,40,68.6619,34.9646,107.8245,true,"Any rain, any snow"
+Snow,All other trips,76,12,-8.593,-17.19,-0.784,true,"Any rain, any snow"
+Rain,All other trips,311,40,3.0478,-1.2975,7.6489,false,"Any rain, any snow"
+Snow,Average distance,76,12,-2.6434,-10.3606,6.9569,false,"Any rain, any snow"
+Rain,Average distance,311,40,-4.8236,-8.5825,-1.0716,true,"Any rain, any snow"
+Snow,Average duration,76,12,-1.582,-11.3541,7.7729,false,"Any rain, any snow"
+Rain,Average duration,311,40,1.3101,-0.9481,3.8897,false,"Any rain, any snow"
+Snow,Time for the same journey,76,12,2.0039,-3.9591,8.3936,false,"Any rain, any snow"
+Rain,Time for the same journey,311,40,4.2784,1.9916,6.4463,true,"Any rain, any snow"
+Snow,Average speed,76,12,-1.6438,-7.1007,5.2865,false,"Any rain, any snow"
+Rain,Average speed,311,40,-5.3901,-8.1317,-2.5104,true,"Any rain, any snow"
+Snow,Average fare,76,12,-1.7423,-7.5225,5.4955,false,"Any rain, any snow"
+Rain,Average fare,311,40,-2.133,-4.6057,0.2866,false,"Any rain, any snow"
+Snow,Revenue per hour,76,12,-8.3289,-20.3784,3.1343,false,"Any rain, any snow"
+Rain,Revenue per hour,311,40,5.4408,0.7503,10.6896,true,"Any rain, any snow"
+Rain,Trips per hour,210,26,7.0886,1.6968,13.5507,true,Rain: Weekdays
+Rain,All other trips,210,26,2.8684,-1.5962,7.9673,false,Rain: Weekdays
+Rain,Trips per hour,101,14,9.6417,-2.0003,19.2878,false,Rain: Weekends
+Rain,All other trips,101,14,3.4596,-6.4501,11.0596,false,Rain: Weekends
+Rain,Trips per hour,51,16,11.3688,2.3132,21.7274,true,Rain: Peak hours
+Rain,All other trips,51,16,4.8945,-2.3123,13.3439,false,Rain: Peak hours
+Rain,Trips per hour,260,40,6.7907,1.088,12.4436,true,Rain: Off-peak hours
+Rain,All other trips,260,40,2.4649,-1.8197,6.5818,false,Rain: Off-peak hours
+Rain,Trips per hour,81,22,3.5528,-9.3604,17.7331,false,Rain: Night (0-6)
+Rain,All other trips,81,22,1.0469,-10.7727,12.8536,false,Rain: Night (0-6)
+Rain,Trips per hour,80,20,5.5388,0.3943,10.1976,true,Rain: Morning (6-12)
+Rain,All other trips,80,20,3.8817,-1.1163,8.5063,false,Rain: Morning (6-12)
+Rain,Trips per hour,68,18,9.9163,4.4174,15.2744,true,Rain: Afternoon (12-17)
+Rain,All other trips,68,18,5.5483,1.028,9.9178,true,Rain: Afternoon (12-17)
+Rain,Trips per hour,82,23,8.4608,-0.8808,19.6789,false,Rain: Evening (17-24)
+Rain,All other trips,82,23,0.8881,-5.601,9.0433,false,Rain: Evening (17-24)
+Snow,Trips per hour,76,12,-6.8184,-15.0662,1.5587,false,Rain: Manhattan
+Rain,Trips per hour,311,40,8.999,3.6436,15.4836,true,Rain: Manhattan
+Snow,All other trips,76,12,-8.4214,-16.3127,-0.8577,true,Rain: Manhattan
+Rain,All other trips,311,40,3.8538,-0.8236,8.8978,false,Rain: Manhattan
+Snow,Trips per hour,76,12,-8.2597,-27.6961,14.2121,false,Rain: Queens
+Rain,Trips per hour,311,40,-3.9945,-9.8229,2.1859,false,Rain: Queens
+Snow,All other trips,76,12,-9.6073,-28.2361,11.8566,false,Rain: Queens
+Rain,All other trips,311,40,-4.6821,-10.4057,1.6115,false,Rain: Queens
+Snow,Trips per hour,76,12,-3.9541,-40.1897,24.681,false,Rain: Brooklyn
+Rain,Trips per hour,311,40,9.1119,-1.5719,19.8259,false,Rain: Brooklyn
+Snow,All other trips,76,12,-17.5331,-46.0262,12.7426,false,Rain: Brooklyn
+Rain,All other trips,311,40,-2.4604,-9.6823,5.1754,false,Rain: Brooklyn
+Snow,Trips per hour,76,12,-11.3108,-40.3361,21.8368,false,Rain: Bronx
+Rain,Trips per hour,311,40,5.4816,-3.3295,13.9022,false,Rain: Bronx
+Snow,All other trips,76,12,-17.5514,-42.225,8.2298,false,Rain: Bronx
+Rain,All other trips,311,40,-0.8125,-10.5834,9.5408,false,Rain: Bronx
+Rain,Trips per hour,296,39,7.7584,2.2596,14.1554,true,Rain: without 23 Mar
+Rain,All other trips,296,39,3.2926,-1.095,8.2196,false,Rain: without 23 Mar
+Rain,Trips per hour,297,39,8.1495,3.2574,13.5712,true,Rain: without 9 Jan
+Rain,All other trips,297,39,3.3727,-0.4436,7.4397,false,Rain: without 9 Jan
+Rain,Trips per hour,298,39,6.8732,1.6621,12.6375,true,Rain: without 9 Mar
+Rain,All other trips,298,39,2.6093,-1.718,7.3589,false,Rain: without 9 Mar
+Rain,Trips per hour,299,39,7.3299,1.7051,13.7873,true,Rain: without 6 Mar
+Rain,All other trips,299,39,2.8228,-1.7019,7.512,false,Rain: without 6 Mar
+Rain,Trips per hour,257,36,6.2317,1.0439,12.8297,true,Rain: without all four
+Rain,All other trips,257,36,2.9741,-1.1866,8.1415,false,Rain: without all four
+"Snow, 0 °C and over",Trips per hour,31,8,-11.1687,-24.746,1.4092,false,Temperature and precipitation together
+"Rain, under 5 °C",Trips per hour,106,18,1.357,-7.7603,9.21,false,Temperature and precipitation together
+"Rain, 5 °C and over",Trips per hour,205,28,10.3147,4.4972,17.8692,true,Temperature and precipitation together
+"Snow, below 0 °C",Trips per hour,45,6,-3.0472,-12.8371,7.4502,false,Temperature and precipitation together
+"Snow, 0 °C and over",All other trips,31,8,-11.2953,-24.3168,1.0423,false,Temperature and precipitation together
+"Rain, under 5 °C",All other trips,106,18,1.8392,-6.129,8.6538,false,Temperature and precipitation together
+"Rain, 5 °C and over",All other trips,205,28,3.5017,-1.1633,9.2051,false,Temperature and precipitation together
+"Snow, below 0 °C",All other trips,45,6,-6.1803,-15.3972,3.6498,false,Temperature and precipitation together
+"Snow, 0 °C and over",Time for the same journey,31,8,-3.6309,-8.0029,2.6553,false,Temperature and precipitation together
+"Rain, under 5 °C",Time for the same journey,106,18,3.6245,0.2834,8.0963,true,Temperature and precipitation together
+"Rain, 5 °C and over",Time for the same journey,205,28,4.6101,1.8144,6.7412,true,Temperature and precipitation together
+"Snow, below 0 °C",Time for the same journey,45,6,5.9914,-2.4497,12.673,false,Temperature and precipitation together
+Snow,Trips per hour,76,12,-6.9037,-16.3241,1.8472,false,Rain intensity and peak
+"Lighter rain, off-peak",Trips per hour,185,40,4.4921,-0.9394,10.2296,false,Rain intensity and peak
+"Rain of 1 mm or more, off-peak",Trips per hour,75,16,11.5855,1.7361,21.1978,true,Rain intensity and peak
+"Rain of 1 mm or more, peak",Trips per hour,19,8,22.0781,7.707,43.0872,true,Rain intensity and peak
+"Lighter rain, peak",Trips per hour,32,12,4.7105,-2.5217,13.0104,false,Rain intensity and peak
+Snow,All other trips,76,12,-8.593,-17.1887,-1.0055,true,Rain intensity and peak
+"Lighter rain, off-peak",All other trips,185,40,2.2632,-2.401,6.6926,false,Rain intensity and peak
+"Rain of 1 mm or more, off-peak",All other trips,75,16,2.8889,-4.6413,9.6363,false,Rain intensity and peak
+"Rain of 1 mm or more, peak",All other trips,19,8,11.6088,1.8791,27.5107,true,Rain intensity and peak
+"Lighter rain, peak",All other trips,32,12,0.6547,-5.8819,10.498,false,Rain intensity and peak
+Snow,Time for the same journey,76,12,2.0039,-4.3547,7.8711,false,Rain intensity and peak
+"Lighter rain, off-peak",Time for the same journey,185,40,3.3784,0.8656,5.6505,true,Rain intensity and peak
+"Rain of 1 mm or more, off-peak",Time for the same journey,75,16,4.4168,0.1821,7.6842,true,Rain intensity and peak
+"Rain of 1 mm or more, peak",Time for the same journey,19,8,8.0665,2.7883,13.5699,true,Rain intensity and peak
+"Lighter rain, peak",Time for the same journey,32,12,6.8889,1.3973,10.8065,true,Rain intensity and peak

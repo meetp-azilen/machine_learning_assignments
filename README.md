@@ -6,7 +6,8 @@ A local pipeline that combines NYC yellow taxi trips with hourly weather for Jan
 
 - **Heavy rain:** 15% more trips than clear hours in the same month, weekday and hour (95% interval 1% to 24%). Those trips were 11% shorter, and no difference in revenue was established.
 - **Light rain and snow:** not firm enough to plan on. Snowy hours had 7% fewer trips, but the interval includes zero.
-- **Duration:** no difference in average duration was established in any weather.
+- **Duration:** no difference in average duration was established in any weather. The average hides a change: the same journey takes about 4% longer in rain, while trips get shorter.
+- **Who travels in rain:** Flex Fare trips rise by about 69% in rain. No clear rise was found in all other trips.
 - **Temperature:** the raw link with demand (correlation 0.39) almost disappears (0.05) once month, weekday and hour are held constant.
 - **Time and place matter far more.** Demand at 18:00 is 12 times that at 04:00. JFK and LaGuardia bring in 20% of revenue from 7% of trips.
 
@@ -15,6 +16,8 @@ These are associations from one winter, not proof of cause. Heavy rain fell on o
 | Output | Where |
 |---|---|
 | EDA report (open in a browser) | `reports/eda_report.html` |
+| Advanced EDA report: ranked insights, tests, filters | `reports/Advanced_EDA_Report.html`, [notebooks/Advanced_EDA.ipynb](notebooks/Advanced_EDA.ipynb) |
+| Advanced EDA findings and tables | [reports/business_insights.md](reports/business_insights.md), `reports/*.csv` |
 | EDA notebook | [notebooks/EDA.ipynb](notebooks/EDA.ipynb) |
 | Data quality report, rewritten by each run | `reports/data_quality_report.html` |
 | Analytics database | `data/gold/warehouse.duckdb` |
@@ -28,7 +31,7 @@ Requires Python 3.13, `make`, about 3 GB of free disk space and an internet conn
 ```bash
 make setup   # create .venv and install the pinned dependencies
 make run     # download, clean, model, check, and build the reports and notebook
-make test    # 45 offline tests
+make test    # 52 offline tests
 ```
 
 `make run` takes about a minute on an 8 GB laptop. Stages can also run one at a time, in this order:
@@ -40,6 +43,7 @@ make test    # 45 offline tests
 | `make gold` | Check silver, build the star schema, check it, and publish it if every check passes |
 | `make quality` | Repeat every check on the current data and rewrite the quality report |
 | `make eda` | Rebuild the EDA report and run the notebook |
+| `make advanced-eda` | Rebuild the advanced EDA report, its CSV files and notebook. Not part of `make run` |
 
 To add a month, add it to `months` in [config/config.yaml](config/config.yaml) and run `make run`. To reprocess one month, run `.venv/bin/python -m src.pipeline transform --month 2024-02`, then `make gold`.
 
