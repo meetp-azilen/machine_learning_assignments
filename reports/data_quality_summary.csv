@@ -1,0 +1,19 @@
+anomaly,treatment,rows,percent_of_rows,rows_rejected,rows_kept_and_flagged,why_it_is_anomalous,recommended_treatment
+Negative total,Rejected,115895,1.213,115895,0,"Refunds and voids, not separate trips",Remove the row and subtract it from the matching trip's revenue
+Drop-off before pickup,Rejected,180,0.0019,180,0,Impossible order of events,Remove
+Zero duration,Rejected,2612,0.0273,2612,0,No measurable trip took place,Remove
+Pickup outside the file's month,Rejected,54,0.0006,54,0,Late records and broken clocks,"Remove, so that each month depends on one file only"
+Exact duplicate,Rejected,1,0.0,1,0,Every source column repeats an earlier row,Keep the first copy
+"Missing timestamp, distance, fare or total",Rejected,0,0.0,0,0,The trip cannot be measured,Remove
+Negative distance,Rejected,0,0.0,0,0,Impossible measurement,Remove
+Refunded trip,Flagged,101619,1.0635,0,101619,A matching negative row exists,"Count the trip, net the refund, leave out of average fare"
+"Negative fare, non-negative total",Flagged,21011,0.2199,0,21011,Recording problem in one payment type,Leave out of average fare
+Zero fare,Flagged,2438,0.0255,0,2438,No charge recorded for the ride,Leave out of average fare
+Fare over $500,Flagged,111,0.0012,0,111,"Unusual, but long trips can cost this much",Keep in averages; read small-group averages with the trip count
+Longer than 6 hours,Flagged,5415,0.0567,0,5415,Usually a meter left running,Leave out of average duration
+Longer than 100 miles,Flagged,244,0.0026,0,244,Beyond a normal taxi trip,Leave out of average distance
+Faster than 100 mph,Flagged,3051,0.0319,0,3051,Distance or time must be wrong,Leave out of average distance and duration
+Zero distance,Flagged,202863,2.1232,0,202863,"Distance missing, or a false start",Leave out of average distance
+Missing passenger count,Flagged,751513,7.8653,0,751513,Not supplied for Flex Fare trips,Keep empty; imputing or dropping would bias demand
+Passenger count of 0 or over 6,Flagged,105779,1.1071,0,105779,Typed in by the driver and not plausible,Keep the trip; do not use its passenger count
+Unknown pickup or drop-off zone,Flagged,55577,0.5817,0,55577,TLC's code for an unknown location,Keep as the Unknown zone

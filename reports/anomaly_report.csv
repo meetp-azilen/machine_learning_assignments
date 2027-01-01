@@ -1,0 +1,7 @@
+anomaly,trips,percent_of_kept_trips,detection,example,likely_explanation,treatment
+Trips of 20 to 24 hours,4450,0.0472,"Peak in the duration histogram, by vendor","2024-01-01 00:39:11, 1435.1 min, 2.75 mi, fare $17.70",Drop-off date one day too late; distance and fare are those of a short trip,"Keep, flag; leave out of duration"
+Card trips on rate code 99,96538,1.0231,Tip rate by rate code and vendor,"2024-01-01 00:18:26, 34.2 min, 0.0 mi, fare $52.50",Tips are not reported under this code,Keep; leave out of tip analysis
+Over $50 for under a mile,9321,0.0988,Rule on fare and distance,"2024-01-01 00:46:16, 0.3 min, 0.02 mi, fare $70.00","Negotiated or flat fares, or a trip ended early","Keep, flag"
+Under 2 mph for over 10 minutes,15663,0.166,Rule on speed,"2024-01-01 00:23:33, 23.7 min, 0.7 mi, fare $17.70","Heavy traffic, waiting, or a meter left on","Keep, flag"
+Tip larger than the fare,3554,0.0377,Rule on tip and fare,"2024-01-01 00:14:11, 17.4 min, 3.0 mi, fare $17.00",Generous tips or typing errors,Keep; use medians
+Unusual fare per mile for the distance,184755,1.958,Robust z-score over 3.5 within one-mile bands,See the group table,"Flat fares, long waits, short hops","Keep, flag"

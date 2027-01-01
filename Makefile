@@ -16,6 +16,11 @@ eda:
 	$(PY) -m src.pipeline eda
 	$(MAKE) notebook
 
+.PHONY: advanced-eda
+advanced-eda:
+	$(PY) -m src.eda.advanced.report
+	.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/Advanced_EDA.ipynb
+
 .PHONY: notebook
 notebook:
 	.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/EDA.ipynb
